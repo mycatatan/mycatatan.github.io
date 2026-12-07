@@ -54,96 +54,53 @@
         .nav-icon { background: none; border: none; font-size: 22px; color: var(--text-gray); cursor: pointer; transition: color 0.2s; }
         .nav-icon:hover { color: var(--primary); }
 
-        /* LAYOUT DUA BAGIAN (KIRI & KANAN) */
-        .split-layout {
-            width: 100%;
-            max-width: 1120px;
-            padding: 0 10px;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            align-items: start;
-        }
-
-        .left-panel {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .right-panel {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .right-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            border: 1px solid var(--border);
-            transition: background 0.3s, border-color 0.3s;
-        }
-
-        .right-card-title {
-            font-weight: 700;
-            font-size: 0.95em;
-            color: var(--text-dark);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .right-card-desc {
-            font-size: 0.82em;
-            color: var(--text-gray);
-            line-height: 1.45;
-        }
+        /* CONTAINER */
+        .container { width: 100%; max-width: 500px; padding: 0 15px; }
 
         /* GENERATOR BAR (VERTIKAL) */
-        .generator-card { background: var(--card-bg); border-radius: 12px; padding: 14px; margin-bottom: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
-        .generator-bar { display: flex; flex-direction: column; gap: 10px; }
+        .generator-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
+        .generator-bar { display: flex; flex-direction: column; gap: 12px; }
         
         .gen-input { 
-            width: 100%; height: 46px; border: 2px solid var(--border); border-radius: 10px; padding: 0 12px; 
-            font-size: 0.85em; font-weight: 500; background: var(--input-bg); color: var(--text-dark); outline: none; transition: all 0.2s;
+            width: 100%; height: 50px; border: 2px solid var(--border); border-radius: 10px; padding: 0 15px; 
+            font-size: 0.9em; font-weight: 500; background: var(--input-bg); color: var(--text-dark); outline: none; transition: all 0.2s;
         }
         .gen-input:focus { border-color: var(--primary); }
         
         .gen-btn { 
-            width: 100%; height: 46px; background: var(--primary); color: white; border: none; border-radius: 10px;
-            font-size: 0.95em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
+            width: 100%; height: 50px; background: var(--primary); color: white; border: none; border-radius: 10px;
+            font-size: 1.05em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
         }
         .gen-btn:hover { background: var(--primary-hover); }
 
         /* CARD LIST */
-        .card-list { display: flex; flex-direction: column; gap: 12px; }
+        .card-list { display: flex; flex-direction: column; gap: 14px; }
         .link-card {
             display: flex; background: var(--card-bg); border-radius: 12px; overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 70px; transition: background 0.3s, border-color 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 74px; transition: background 0.3s, border-color 0.3s;
         }
 
         /* Copy Button (Kiri Penuh) */
         .copy-zone {
-            width: 44px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
-            font-size: 17px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
+            width: 60px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
+            font-size: 20px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
         }
         
-        /* Konten Kanan di dalam Kartu */
-        .content-zone { flex: 1; min-width: 0; padding: 10px 10px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer; }
-        .text-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; }
-        .card-title { font-weight: 700; font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.3px; }
-        .card-subtitle { font-size: 0.72em; color: var(--text-gray); margin-top: 4px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        /* Konten Kanan */
+        .content-zone { flex: 1; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
+        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; }
+        .card-title { font-weight: 700; font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
+        .card-subtitle { font-size: 0.75em; color: var(--text-gray); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
         
-        .badge { padding: 2px 6px; border-radius: 6px; font-weight: 700; font-size: 0.85em; }
+        .badge { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85em; }
         .badge-price { background: rgba(37, 99, 235, 0.15); color: var(--primary); }
         .badge-status { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
 
         /* Admin Buttons */
-        .admin-actions { display: none; gap: 4px; margin-left: 6px; align-items: center; flex-shrink: 0; }
+        .admin-actions { display: none; gap: 8px; margin-left: 10px; align-items: center; }
         .btn-act { 
-            width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border); 
-            cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 11px; 
+            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); 
+            cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 13px; 
             background: var(--card-bg); color: var(--text-gray); transition: border-color 0.2s;
         }
         .btn-act:hover { border-color: var(--primary); color: var(--primary); }
@@ -152,8 +109,8 @@
 
         /* FLOATING BUTTON (Warna Primary agar kontras di Dark Mode) */
         .fab {
-            position: fixed; bottom: 24px; right: 24px; width: 52px; height: 52px; background: var(--primary); color: white;
-            border-radius: 50%; border: none; font-size: 19px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; background: var(--primary); color: white;
+            border-radius: 50%; border: none; font-size: 20px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
             cursor: pointer; display: none; justify-content: center; align-items: center; transition: transform 0.2s; z-index: 99;
         }
         .fab:hover { transform: scale(1.08); background: var(--primary-hover); }
@@ -250,33 +207,17 @@
 
     <button id="fab" class="fab" onclick="openModal('modal-form')"><i class="fa-solid fa-plus"></i></button>
 
-    <div class="split-layout">
-        <!-- BAGIAN KIRI (TATA LETAK LAMA UNTUK BOT) -->
-        <div class="left-panel">
-            <div class="generator-card">
-                <div class="generator-bar">
-                    <input type="text" id="output-data" class="gen-input" placeholder="Data acak akan muncul di sini..." readonly>
-                    <button id="btn-generate" class="gen-btn" onclick="generateData()">
-                        <i class="fa-solid fa-shuffle"></i> Acak Data
-                    </button>
-                </div>
-            </div>
-
-            <div id="cards-container" class="card-list"></div>
-        </div>
-
-        <!-- BAGIAN KANAN (TAMBAHAN TAMPILAN BARU) -->
-        <div class="right-panel" id="right-panel">
-            <div class="right-card">
-                <div class="right-card-title">
-                    <i class="fa-solid fa-columns" style="color: var(--primary);"></i>
-                    <span>Panel Kanan</span>
-                </div>
-                <p class="right-card-desc">
-                    Area tambahan di sebelah kanan. Kamu bisa menambahkan widget, catatan, atau fitur baru di sini tanpa mengubah posisi elemen di sebelah kiri.
-                </p>
+    <div class="container">
+        <div class="generator-card">
+            <div class="generator-bar">
+                <input type="text" id="output-data" class="gen-input" placeholder="Data acak akan muncul di sini..." readonly>
+                <button id="btn-generate" class="gen-btn" onclick="generateData()">
+                    <i class="fa-solid fa-shuffle"></i> Acak Data
+                </button>
             </div>
         </div>
+
+        <div id="cards-container" class="card-list"></div>
     </div>
 
     <div id="modal-login" class="modal">
@@ -578,11 +519,11 @@
                         </button>
                         <div class="content-zone" onclick="openRandom()">
                             <div class="text-info">
-                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:4px;"></i>${title}</div>
+                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:5px;"></i> ${title}</div>
                                 <div class="card-subtitle">Sistem Daftar Link Acak</div>
                             </div>
                         </div>
-                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:8px;">
+                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
                             <button class="btn-act btn-edit" onclick="openModal('modal-random-form')"><i class="fa-solid fa-pen"></i></button>
                         </div>`;
                 } else {
@@ -617,7 +558,7 @@
                             <div class="card-subtitle">${badges}</div>
                         </div>
                     </div>
-                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:8px;">
+                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
                         <button class="btn-act btn-pin ${d.pinnedAt ? 'active' : ''}" onclick="togglePin('${d.key}', ${!!d.pinnedAt})"><i class="fa-solid fa-thumbtack"></i></button>
                         <button class="btn-act btn-edit" onclick="editCard('${d.key}')"><i class="fa-solid fa-pen"></i></button>
                         <button class="btn-act btn-del" onclick="deleteCard('${d.key}')"><i class="fa-solid fa-trash"></i></button>
