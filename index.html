@@ -54,8 +54,51 @@
         .nav-icon { background: none; border: none; font-size: 22px; color: var(--text-gray); cursor: pointer; transition: color 0.2s; }
         .nav-icon:hover { color: var(--primary); }
 
-        /* CONTAINER */
-        .container { width: 100%; max-width: 500px; padding: 0 15px; }
+        /* LAYOUT DUA BAGIAN (KIRI & KANAN) */
+        .split-layout {
+            width: 100%;
+            max-width: 1120px;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            align-items: start;
+        }
+
+        .left-panel {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .right-panel {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .right-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .right-card-title {
+            font-weight: 700;
+            font-size: 1em;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .right-card-desc {
+            font-size: 0.85em;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
 
         /* GENERATOR BAR (VERTIKAL) */
         .generator-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
@@ -207,17 +250,33 @@
 
     <button id="fab" class="fab" onclick="openModal('modal-form')"><i class="fa-solid fa-plus"></i></button>
 
-    <div class="container">
-        <div class="generator-card">
-            <div class="generator-bar">
-                <input type="text" id="output-data" class="gen-input" placeholder="Data acak akan muncul di sini..." readonly>
-                <button id="btn-generate" class="gen-btn" onclick="generateData()">
-                    <i class="fa-solid fa-shuffle"></i> Acak Data
-                </button>
+    <div class="split-layout">
+        <!-- BAGIAN KIRI (TATA LETAK LAMA UNTUK BOT) -->
+        <div class="left-panel">
+            <div class="generator-card">
+                <div class="generator-bar">
+                    <input type="text" id="output-data" class="gen-input" placeholder="Data acak akan muncul di sini..." readonly>
+                    <button id="btn-generate" class="gen-btn" onclick="generateData()">
+                        <i class="fa-solid fa-shuffle"></i> Acak Data
+                    </button>
+                </div>
             </div>
+
+            <div id="cards-container" class="card-list"></div>
         </div>
 
-        <div id="cards-container" class="card-list"></div>
+        <!-- BAGIAN KANAN (TAMBAHAN TAMPILAN BARU) -->
+        <div class="right-panel" id="right-panel">
+            <div class="right-card">
+                <div class="right-card-title">
+                    <i class="fa-solid fa-columns" style="color: var(--primary);"></i>
+                    <span>Panel Kanan</span>
+                </div>
+                <p class="right-card-desc">
+                    Area tambahan di sebelah kanan. Kamu bisa menambahkan widget, catatan, atau fitur baru di sini tanpa mengubah posisi elemen di sebelah kiri.
+                </p>
+            </div>
+        </div>
     </div>
 
     <div id="modal-login" class="modal">
